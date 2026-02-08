@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine 💘</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(-45deg, #ff758c, #ff7eb3, #ffb6c1, #ffc0cb);
+    background-size: 400% 400%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Arial', sans-serif;
+    color: white;
+    overflow: hidden;
+    animation: gradientBG 15s ease infinite;
+  }
+  @keyframes gradientBG {
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+  }
+  .page { display: none; text-align: center; background: rgba(255, 255, 255, 0.18); padding: 30px; border-radius: 20px; width: 85%; max-width: 360px; z-index: 2; }
+  .page.active { display: block; }
+  h1 { font-size: 1.8em; margin-bottom: 10px; }
+  p { font-size: 1.1em; line-height: 1.5; }
+  .from { margin-top: 25px; font-size: 1em; opacity: 0.9; }
+  button { padding: 12px 22px; font-size: 16px; border: none; border-radius: 25px; cursor: pointer; margin-top: 20px; transition: transform 0.2s; }
+  #yes, .next { background-color: #ff4d6d; color: white; }
+  #no { background-color: white; color: #ff4d6d; position: absolute; transition: transform 0.3s; }
+  .heart { position: absolute; font-size: 18px; animation: float 6s linear infinite, rotateHeart 6s linear infinite; color: rgba(255,255,255,0.8); z-index: 1; }
+  @keyframes float { 0% { transform: translateY(100vh); opacity: 0; } 10% { opacity:1; } 100% { transform: translateY(-10vh); opacity: 0; } }
+  @keyframes rotateHeart { 0% { transform: rotate(0deg); } 50% { transform: rotate(45deg); } 100% { transform: rotate(0deg); } }
+  .confetti { position: absolute; width: 8px; height: 8px; background-color: rgba(255,255,255,0.9); animation: confettiFall 2s linear forwards; }
+  @keyframes confettiFall { 0% { transform: translateY(0vh) rotate(0deg); } 100% { transform: translateY(100vh) rotate(720deg); opacity: 0; } }
+  .typing { border-right: 2px solid white; display: inline; white-space: nowrap; overflow: hidden; animation: typing 3s steps(40) 1 forwards; }
+  @keyframes typing { from { width: 0; } to { width: 100%; } }
+
+  /* Gift buttons */
+  .giftBtn {
+    font-size: 2em;
+    padding: 10px 15px;
+    border-radius: 20px;
+    border: none;
+    cursor: pointer;
+    background-color: white;
+    transition: transform 0.2s;
+  }
+  .giftBtn:hover { transform: scale(1.2); }
+
+  /* Gift floating */
+  .giftFloat {
+    position: absolute;
+    font-size: 20px;
+    animation: floatGift 6s linear infinite, rotateGift 6s linear infinite;
+    z-index: 1;
+  }
+  @keyframes floatGift {
+    0% { transform: translateY(100vh); opacity: 0; }
+    10% { opacity: 1; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+  }
+  @keyframes rotateGift {
+    0% { transform: rotate(0deg); }
+    50% { transform: rotate(45deg); }
+    100% { transform: rotate(0deg); }
+  }
+
+  /* Envelope intro */
+  #intro { display: flex; align-items:center; justify-content:center; }
+  #envelope { position: relative; width: 200px; height: 150px; cursor: pointer; }
+  #envelopeBody { width: 200px; height: 120px; background: #ff4d6d; border-radius: 0 0 10px 10px; position: absolute; bottom: 0; }
+  #flap { width: 200px; height: 60px; background: #ff758c; position: absolute; top: 0; transform-origin: top; transition: transform 0.8s; }
+  #letter { width: 180px; height: 110px; background: #fff; color: #ff4d6d; position: absolute; top: 5px; left: 10px; text-align:center; line-height:110px; font-weight:bold; border-radius: 5px; transform: translateY(-120%); transition: transform 1s; }
+
+  /* Envelope drop animation */
+  @keyframes dropEnvelope {
+    0% { transform: translateY(0) rotateX(0deg); opacity: 1; }
+    100% { transform: translateY(200vh) rotate(360deg); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<audio id="music" loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mp3">
+</audio>
+
+<!-- INTRO - Envelope -->
+<div class="page active" id="intro">
+  <div id="envelope">
+    <div id="envelopeBody"></div>
+    <div id="flap"></div>
+    <div id="letter">💌 Open Me!</div>
+  </div>
+</div>
+
+<!-- PAGE 1 -->
+<div class="page" id="page1">
+  <h1>Roshika Bhujel 💖</h1>
+  <p>Will you be my Valentine, <strong>Roshika</strong>?</p>
+  <button id="yes" onclick="goToPage2()">Yes 💘</button>
+  <button id="no">No 💔</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+  <h1>YAYYY! 💕🥰</h1>
+  <p id="message" class="typing">
+    <strong>Roshika</strong>, you make my days brighter,<br>
+    my smiles bigger,<br>
+    and my heart happier 💖
+  </p>
+  <button class="next" onclick="goToPage3()">Next ➡️</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+  <h1>Sweet Memories 😍</h1>
+  <p id="memories" class="typing">
+    <strong>Roshika</strong>, remember when we laughed together? <br>
+    Your smile lights up everything 💕
+  </p>
+  <button class="next" onclick="goToPage4()">Next ➡️</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="page4">
+  <h1>Forever 💖</h1>
+  <p id="forever" class="typing">
+    <strong>Roshika</strong>, I just want you to know,<br>
+    I care about you so much 💌
+  </p>
+  <div class="from">— From, <strong>Riyan Maharjan 💌</strong></div>
+  <button class="next" onclick="goToPage5()">❤️ Celebrate ❤️</button>
+</div>
+
+<!-- PAGE 5 - Gift Selection (Wrapped Surprise) -->
+<div class="page" id="page5">
+  <h1>Choose Your Gift 🎁</h1>
+  <p>Pick a gift to celebrate our Valentine!</p>
+  <div style="display:flex; flex-wrap: wrap; justify-content: center; gap: 15px; margin-top: 20px;">
+    <button class="giftBtn" onclick="unwrapGift(this, '🌹')">🎁</button>
+    <button class="giftBtn" onclick="unwrapGift(this, '🍫')">🎁</button>
+    <button class="giftBtn" onclick="unwrapGift(this, '🎈')">🎁</button>
+  </div>
+</div>
+
+<!-- PAGE 6 - Rose -->
+<div class="page" id="page6">
+  <h1>Beautiful Rose 🌹</h1>
+  <p>You chose a rose! Just like this, <strong>Roshika</strong>, you make everything bloom 💖</p>
+  <button class="next" onclick="createConfetti(70)">Celebrate ❤️</button>
+  <button class="next" onclick="goBackToPage5()">⬅️ Back</button>
+</div>
+
+<!-- PAGE 7 - Chocolate -->
+<div class="page" id="page7">
+  <h1>Sweet Chocolate 🍫</h1>
+  <p>You chose chocolate! Sweet moments like these with <strong>Roshika</strong> make life delicious 💕</p>
+  <button class="next" onclick="createConfetti(70)">Celebrate ❤️</button>
+  <button class="next" onclick="goBackToPage5()">⬅️ Back</button>
+</div>
+
+<!-- PAGE 8 - Balloon -->
+<div class="page" id="page8">
+  <h1>Fun Balloon 🎈</h1>
+  <p>You chose a balloon! Your smile lifts me up, <strong>Roshika</strong> 🎉💖</p>
+  <button class="next" onclick="createConfetti(70)">Celebrate ❤️</button>
+  <button class="next" onclick="goBackToPage5()">⬅️ Back</button>
+</div>
+
+<script>
+const noButton = document.getElementById("no");
+const music = document.getElementById("music");
+
+// Start music
+document.body.addEventListener("click", playMusic, { once: true });
+document.body.addEventListener("touchstart", playMusic, { once: true });
+function playMusic(){ music.play().catch(()=>{}); }
+
+// No button escapes
+function moveNoButton() {
+  const x = Math.random()*(window.innerWidth-noButton.offsetWidth-20);
+  const y = Math.random()*(window.innerHeight-noButton.offsetHeight-20);
+  noButton.style.left = x+'px';
+  noButton.style.top = y+'px';
+  noButton.style.transform = `scale(${0.8+Math.random()*0.4}) rotate(${Math.random()*30-15}deg)`;
+}
+noButton.addEventListener("mouseover", moveNoButton);
+noButton.addEventListener("touchstart", moveNoButton);
+
+// Heart floating
+setInterval(()=>{
+  const heart=document.createElement("div");
+  heart.className="heart";
+  heart.innerHTML="❤️";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.fontSize=(14+Math.random()*20)+"px";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),6000);
+},350);
+
+// Page navigation
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function goToPage2(){ showPage('page2'); createConfetti(30); }
+function goToPage3(){ showPage('page3'); createConfetti(40); }
+function goToPage4(){ showPage('page4'); createConfetti(50); }
+
+// Page 5 with surprise
+function goToPage5() {
+  showPage('page5');
+  createConfetti(50);
+
+  // Surprise effect
+  for (let i = 0; i < 20; i++) {
+    const surprise = document.createElement('div');
+    surprise.className = 'giftFloat';
+    const emojis = ["🎉","💖","✨","🎈","🍫","🌹"];
+    surprise.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+    surprise.style.left = Math.random() * 100 + "vw";
+    surprise.style.fontSize = (20 + Math.random() * 25) + "px";
+    document.body.appendChild(surprise);
+    setTimeout(() => surprise.remove(), 4000);
+  }
+}
+
+// Unwrap gift
+function unwrapGift(button, gift) {
+  button.style.transform = "scale(1.4) rotate(-10deg)";
+  setTimeout(() => {
+    button.style.transform = "scale(1) rotate(0deg)";
+    button.innerHTML = gift;
+  }, 300);
+  setTimeout(() => goToGiftPage(gift), 700);
+
+  // Confetti from gift
+  for (let i = 0; i < 15; i++) {
+    const conf = document.createElement('div');
+    conf.className = 'confetti';
+    conf.style.left = button.offsetLeft + Math.random()*50 + 'px';
+    conf.style.top = button.offsetTop + Math.random()*20 + 'px';
+    conf.style.backgroundColor = `hsl(${Math.random()*360},80%,70%)`;
+    document.body.appendChild(conf);
+    setTimeout(()=>conf.remove(), 2000);
+  }
+}
+
+function goToGiftPage(gift){
+  if(gift==='🌹') showPage('page6');
+  else if(gift==='🍫') showPage('page7');
+  else if(gift==='🎈') showPage('page8');
+  createConfetti(50);
+}
+
+function goBackToPage5(){ goToPage5(); }
+
+// Confetti
+function createConfetti(amount){
+  for(let i=0;i<amount;i++){
+    const c=document.createElement("div");
+    c.className="confetti";
+    c.style.left=Math.random()*100+"vw";
+    c.style.backgroundColor=`hsl(${Math.random()*360},80%,70%)`;
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),2000);
+  }
+}
+
+// Floating gifts continuously
+setInterval(()=>{
+  const gift = document.createElement("div");
+  gift.className = "giftFloat";
+  const emojis = ["🎁"];
+  gift.innerHTML = emojis[Math.floor(Math.random()*1)];
+  gift.style.left = Math.random()*100 + "vw";
+  gift.style.fontSize = (16 + Math.random()*20) + "px";
+  document.body.appendChild(gift);
+  setTimeout(()=>gift.remove(),6000);
+},5000);
+
+// Envelope intro
+const envelope = document.getElementById('envelope');
+const flap = document.getElementById('flap');
+const letter = document.getElementById('letter');
+
+envelope.addEventListener('click', () => {
+  flap.style.transform = 'rotateX(180deg)';
+  setTimeout(()=>{ letter.style.transform = 'translateY(0%)'; },500);
+  setTimeout(()=>{
+    envelope.style.animation = 'dropEnvelope 1s forwards';
+    setTimeout(()=> envelope.remove(), 1000);
+    document.getElementById('intro').classList.remove('active');
+    showPage('page1');
+    createConfetti(30);
+  }, 1800);
+});
+</script>
+</body>
+  </html>
